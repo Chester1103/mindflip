@@ -611,8 +611,13 @@ modalSaveNameBtn?.addEventListener("click", () => {
     displayPlayerName.textContent = newName;
     document.getElementById("dashboardGreeting").textContent = `Welcome back, ${newName}!`;
   }
+
+  // Hide Enter Name modal
   modalChangeName.classList.add("hidden");
-  modalOverlay.classList.add("hidden");
+
+  // Show Guide modal immediately
+  modalGuide.classList.remove("hidden");
+  modalOverlay.classList.remove("hidden");
 });
 
 // =========================
@@ -667,3 +672,8 @@ function createCube() {
 const spawnIntervalMs = 300;
 setInterval(createCube, spawnIntervalMs);
 
+window.addEventListener("DOMContentLoaded", () => {
+  // Show Enter Player Name modal on first load
+  modalChangeName.classList.remove("hidden");
+  modalOverlay.classList.remove("hidden");
+});
