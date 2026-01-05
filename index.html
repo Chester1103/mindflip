@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MindFlip</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="index.js" type="module" defer></script>
+</head>
+
+<body>
+  <div class="background-layer"></div>
+  <!-- MODAL OVERLAY -->
+  <div class="modal-overlay hidden" id="modalOverlay"></div>
+
+  <!-- DASHBOARD -->
+  <main id="dashboardContainer" class="dashboard-container">
+
+    <!-- HEADER -->
+    <header class="dashboard-header">
+      <h1 class="dashboard-title">🧠 MindFlip</h1>
+      <p class="dashboard-greeting" id="dashboardGreeting">Welcome back, Player!</p>
+    </header>
+
+    <!-- STATS -->
+    <section class="dashboard-stats-grid">
+
+      <!-- Overall Statistics -->
+      <div class="stats-card">
+        <h2>Overall Statistics</h2>
+        <div class="stat-row">
+          <span>Total Games Played</span>
+          <strong id="totalGamesPlayed">0</strong>
+        </div>
+        <div class="stat-row">
+          <span>Highest Score</span>
+          <strong id="highestScoreValue">0</strong>
+        </div>
+      </div>
+
+      <!-- Best Scores by Mode -->
+      <div class="stats-card">
+        <h2>Best Scores by Mode</h2>
+        <div class="stat-row">
+          <span>Easy</span>
+          <strong id="bestScoreEasy">0</strong>
+        </div>
+        <div class="stat-row">
+          <span>Medium</span>
+          <strong id="bestScoreMedium">0</strong>
+        </div>
+        <div class="stat-row">
+          <span>Hard</span>
+          <strong id="bestScoreHard">0</strong>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- DIFFICULTY SELECTION -->
+    <section class="difficulty-section">
+      <h2>Select Difficulty</h2>
+
+      <div class="difficulty-options">
+        <div class="difficulty-btn easy" data-mode="easy">
+          <span class="emoji">😊</span>
+          <span class="label">Easy</span>
+          <span class="sub">6 pairs</span>
+        </div>
+
+        <div class="difficulty-btn medium" data-mode="medium">
+          <span class="emoji">🤔</span>
+          <span class="label">Medium</span>
+          <span class="sub">8 pairs</span>
+        </div>
+
+        <div class="difficulty-btn hard" data-mode="hard">
+          <span class="emoji">🔥</span>
+          <span class="label">Hard</span>
+          <span class="sub">12 pairs</span>
+        </div>
+
+        <div class="start-btn" id="startGameBtn">Start</div>
+      </div>
+    </section>
+
+    <!-- RECENT GAMES -->
+    <section class="recent-games-section" id="recentGamesSection">
+      <h2>Recent Games</h2>
+      <!-- Rows injected dynamically:
+        <div class="recent-game-row">
+          <div class="recent-left">
+            <span class="badge">Easy</span>
+            <span class="date">12/31/2025, 10:02 AM</span>
+          </div>
+          <div class="recent-right">
+            <span class="stat">🏆 5806</span>
+            <span class="stat">⏱ 0:27</span>
+            <span class="stat">🧩 14 Moves</span>
+          </div>
+        </div>
+      -->
+    </section>
+
+    <!-- ACTION BUTTONS -->
+    <section class="dashboard-actions">
+      <button class="secondary-btn" id="changeNameBtn">Change Player Name</button>
+      <button class="secondary-btn" id="howToPlayBtn">How to Play</button>
+    </section>
+
+  </main>
+
+  <!-- CHANGE NAME MODAL -->
+  <div class="modal hidden" id="modalChangeName">
+    <h2>Change Player Name</h2>
+    <div class="form-row">
+      <input type="text" id="modalPlayerNameInput" placeholder="Enter your name..." />
+      <button class="primary-btn" id="modalSaveNameBtn">Save Name</button>
+    </div>
+  </div>
+
+
+  <!-- GUIDE MODAL -->
+  <div class="modal hidden" id="modalGuide">
+    <h2>How to Play</h2>
+    <h3>🎯 Objective</h3>
+    <p>Find all matching pairs of cards by flipping them over. Match all pairs to win!</p>
+    
+    <h3>🎮 How to Play</h3>
+    <ul>
+      <li>Click on a card to flip it over</li>
+      <li>Click on another card to find its match</li>
+      <li>If they match, they stay revealed</li>
+      <li>If they don't match, they flip back over</li>
+      <li>Complete all pairs as fast as possible!</li>
+    </ul>
+
+    <h3>💡 Hints</h3>
+    <ul>
+      <li><strong>Show All</strong> – briefly reveal all cards</li>
+      <li><strong>Highlight Pair</strong> – show one match</li>
+      <li><strong>Auto Match</strong> – match one pair</li>
+    </ul>
+
+    <button class="primary-btn" id="modalGuideCloseBtn">Got it! Let's Play</button>
+  </div>
+
+  <div class="modal hidden" id="modalWin">
+    <!-- Title block -->
+    <div class="win-header">
+      <h2>You Win! 🎉</h2>
+    </div>
+
+    <!-- Stats grouped neatly -->
+    <div class="win-stats">
+      <div class="win-stat">
+        <span class="label">Score</span>
+        <strong id="winScore">0</strong>
+      </div>
+      <div class="win-stat">
+        <span class="label">Time</span>
+        <strong id="winTime">00:00</strong>
+      </div>
+      <div class="win-stat">
+        <span class="label">Moves</span>
+        <strong id="winMoves">0</strong>
+      </div>
+    </div>
+
+    <!-- Action button -->
+    <button class="primary-btn" id="winCloseBtn">Back to Dashboard</button>
+  </div>
+
+
+
+
+  <!-- GAME INTERFACE -->
+  <section class="game-container hidden" id="gameContainer" aria-hidden="true">
+
+    <div class="game-grid-container">
+      <!-- BACK BUTTON -->
+      <button id="backToDashboard" class="back-btn">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28">
+      <path d="M15 18l-6-6 6-6"
+            fill="none"
+            stroke="#ff4fd8"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"/>
+    </svg>
+  </button>
+
+
+
+      <!-- TITLE -->
+      <h2 class="game-title">🧠 MindFlip</h2>
+
+      <!-- GAME STATS ROW -->
+      <div class="game-stats-row">
+        <span id="gamePlayerInfo">
+          Player: <strong id="displayPlayerName">Player</strong> |
+          Mode: <strong id="displayGameMode">—</strong>
+        </span>
+        <span class="timer">🕒 <strong id="gameTimer">00:00</strong></span>
+        <span class="moves">🏆 Moves: <strong id="gameMoves">0</strong></span>
+      </div>
+
+      <!-- HINT BUTTONS (one-time each) -->
+      <div class="hints game-stats-row">
+        <div class="hint-btn" id="hintShowAll">👁 Show All</div>
+        <div class="hint-btn" id="hintHighlightPair">💡 Highlight Pair</div>
+        <div class="hint-btn" id="hintAutoMatch">⚡ Auto Match</div>
+      </div>
+
+      <!-- GAME GRID -->
+      <div class="game-grid" id="gameGrid"></div>
+    </div>
+
+  </section>
+
+</body>
+</html>
