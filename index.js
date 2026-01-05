@@ -1,8 +1,6 @@
 // =========================
 // DOM REFERENCES
 // =========================
-
-// WIN MODAL references
 const winModal = document.getElementById("modalWin");
 const winScoreEl = document.getElementById("winScore");
 const winTimeEl = document.getElementById("winTime");
@@ -35,8 +33,6 @@ const hintShowAllBtn = document.getElementById("hintShowAll");
 const hintHighlightPairBtn = document.getElementById("hintHighlightPair");
 const hintAutoMatchBtn = document.getElementById("hintAutoMatch");
 
-
-// EXTRA MODAL REFERENCES
 const changeNameBtn = document.getElementById("changeNameBtn");
 const howToPlayBtn = document.getElementById("howToPlayBtn");
 
@@ -82,18 +78,20 @@ const STORAGE_KEYS = {
 function pad2(n) {
   return String(n).padStart(2, "0");
 }
+
 function formatTime(secondsTotal) {
   const m = Math.floor(secondsTotal / 60);
   const s = secondsTotal % 60;
   return `${m}:${pad2(s)}`;
 }
+
 function nowLocale() {
   return new Date().toLocaleString();
 }
+
 function capitalize(s) {
   return s ? s.charAt(0).toUpperCase() + s.slice(1) : "";
 }
-
 
 function showLoading() {
   gameGrid.classList.add("loading-state");
@@ -105,32 +103,37 @@ function showLoading() {
   `;
 }
 
-
-
 // =========================
 // DASHBOARD RENDER
 // =========================
 function getBestScores() {
   return JSON.parse(localStorage.getItem(STORAGE_KEYS.bestByMode) || "{}");
 }
+
 function setBestScores(data) {
   localStorage.setItem(STORAGE_KEYS.bestByMode, JSON.stringify(data));
 }
+
 function getHighestOverall() {
   return Number(localStorage.getItem(STORAGE_KEYS.highestOverall) || 0);
 }
+
 function setHighestOverall(score) {
   localStorage.setItem(STORAGE_KEYS.highestOverall, String(score));
 }
+
 function getTotalGamesPlayed() {
   return Number(localStorage.getItem(STORAGE_KEYS.totalGames) || 0);
 }
+
 function setTotalGamesPlayed(n) {
   localStorage.setItem(STORAGE_KEYS.totalGames, String(n));
 }
+
 function getRecentGames() {
   return JSON.parse(localStorage.getItem(STORAGE_KEYS.recentGames) || "[]");
 }
+
 function pushRecentGame(entry) {
   const list = getRecentGames();
   list.unshift(entry);
@@ -173,7 +176,6 @@ function renderRecentGames() {
   `;
 }
 
-// Initial render
 renderDashboard();
 
 // =========================
@@ -198,6 +200,7 @@ function startTimerOnce() {
   timerInterval = setInterval(updateTimerDisplay, 1000);
   updateTimerDisplay();
 }
+
 function updateTimerDisplay() {
   if (!startTime) return;
   const elapsedMs = Date.now() - startTime;
@@ -205,10 +208,12 @@ function updateTimerDisplay() {
   const minutes = Math.floor(seconds / 60);
   gameTimerEl.textContent = `${pad2(minutes)}:${pad2(seconds % 60)}`;
 }
+
 function getElapsedSeconds() {
   if (!startTime) return 0;
   return Math.floor((Date.now() - startTime) / 1000);
 }
+
 function resetTimer() {
   clearInterval(timerInterval);
   timerInterval = null;
@@ -224,6 +229,7 @@ function resetMoves() {
   moves = 0;
   gameMovesEl.textContent = "0";
 }
+
 function incMoves() {
   moves += 1;
   gameMovesEl.textContent = String(moves);
@@ -237,6 +243,7 @@ startGameBtn.addEventListener("click", () => {
     alert("Please select a difficulty mode first.");
     return;
   }
+
   dashboardContainer.classList.add("hidden");
   gameContainer.classList.remove("hidden");
   gameContainer.setAttribute("aria-hidden", "false");
@@ -275,17 +282,16 @@ async function fetchEmojis(limit = 20) {
       `https://emoji-api.com/categories/food-drink?access_key=a36663d76643ed055e77606d3bd93082280b3c8f`
     );
     const data = await res.json();
-
-    return data.slice(0, limit).map(e => e.character);
+    return data.slice(0, limit).map((e) => e.character);
   } catch (err) {
     console.error("Failed to fetch emojis", err);
     showErrorMessage("⚠️ Couldn’t load emojis. Using fallback set.");
-    // fallback to static food list
-    return ["🍎","🍌","🍇","🍓","🍒","🍍","🥝","🍑","🍉","🥥","🥕","🌽",
-            "🥨","🍔","🍟","🍕","🍪","🍩","🍤","🍜"].slice(0, limit);
+    return [
+      "🍎","🍌","🍇","🍓","🍒","🍍","🥝","🍑","🍉","🥥",
+      "🥕","🌽","🥨","🍔","🍟","🍕","🍪","🍩","🍤","🍜"
+    ].slice(0, limit);
   }
 }
-
 
 function showErrorMessage(msg) {
   gameGrid.classList.add("loading-state");
@@ -296,13 +302,9 @@ function showErrorMessage(msg) {
   `;
 }
 
-
-
-
 // =========================
 // DECK GENERATION
 // =========================
-// Show loading centered in the grid
 async function generateCards(mode) {
   showLoading();
 
@@ -314,7 +316,6 @@ async function generateCards(mode) {
   const symbols = await fetchEmojis(totalPairs);
   const deck = shuffle([...symbols, ...symbols]);
 
-  // Fade out any error message before showing cards
   const errorEl = gameGrid.querySelector(".error-message");
   if (errorEl) {
     errorEl.classList.add("fade-out");
@@ -334,9 +335,8 @@ async function generateCards(mode) {
         `;
         gameGrid.appendChild(cardItem);
       });
-    }, 1500); // wait for fade-out
+    }, 1500);
   } else {
-    // Normal flow if no error
     gameGrid.classList.remove("loading-state");
     gameGrid.innerHTML = "";
     gameGrid.style.gridTemplateColumns = `repeat(${columns}, 1fr)`;
@@ -354,10 +354,6 @@ async function generateCards(mode) {
     });
   }
 }
-
-
-
-
 
 function shuffle(arr) {
   return arr
@@ -378,12 +374,15 @@ function resetBoardState() {
 function flipCard(el) {
   el.classList.add("flipped");
 }
+
 function unflipCard(el) {
   el.classList.remove("flipped");
 }
+
 function isMatch(a, b) {
   return a?.dataset.symbol === b?.dataset.symbol;
 }
+
 function allMatched() {
   const matchedCount = gameGrid.querySelectorAll(".card-inner.matched").length;
   return matchedCount === totalPairs * 2;
@@ -394,7 +393,6 @@ gameGrid.addEventListener("click", (e) => {
   if (!inner || lockBoard) return;
 
   if (!timerRunning) startTimerOnce();
-
   if (inner.classList.contains("flipped") || inner.classList.contains("matched")) return;
 
   flipCard(inner);
@@ -413,9 +411,7 @@ gameGrid.addEventListener("click", (e) => {
     secondCard.classList.add("matched");
     resetBoardState();
 
-    if (allMatched()) {
-      onWin();
-    }
+    if (allMatched()) onWin();
     return;
   }
 
@@ -489,7 +485,7 @@ function persistGameResult({ mode, score, timeSeconds, moves, date }) {
 }
 
 // =========================
-// HINTS (one-time each)
+// HINTS
 // =========================
 function resetHints() {
   usedShowAll = false;
@@ -581,9 +577,7 @@ hintAutoMatchBtn?.addEventListener("click", () => {
 
   incMoves();
 
-  if (allMatched()) {
-    onWin();
-  }
+  if (allMatched()) onWin();
 });
 
 // =========================
@@ -612,10 +606,7 @@ modalSaveNameBtn?.addEventListener("click", () => {
     document.getElementById("dashboardGreeting").textContent = `Welcome back, ${newName}!`;
   }
 
-  // Hide Enter Name modal
   modalChangeName.classList.add("hidden");
-
-  // Show Guide modal immediately
   modalGuide.classList.remove("hidden");
   modalOverlay.classList.remove("hidden");
 });
@@ -633,13 +624,10 @@ modalGuideCloseBtn?.addEventListener("click", () => {
   modalOverlay.classList.add("hidden");
 });
 
-
-
-
-const neonColors = [
-  "#ff4fd8", "#00ffd5", "#ffe066",
-  "#ff4f00", "#00ff00", "#00aaff", "#aa00ff"
-];
+// =========================
+// BACKGROUND NEON CUBES
+// =========================
+const neonColors = ["#ff4fd8","#00ffd5","#ffe066","#ff4f00","#00ff00","#00aaff","#aa00ff"];
 
 let bg = document.querySelector(".background-layer");
 if (!bg) {
@@ -653,15 +641,14 @@ function createCube() {
   cube.classList.add("cube");
 
   const color = neonColors[Math.floor(Math.random() * neonColors.length)];
-  cube.style.color = color;       // for box-shadow via currentColor
+  cube.style.color = color;
   cube.style.borderColor = color;
-
   cube.style.left = Math.floor(Math.random() * window.innerWidth) + "px";
 
-  const duration = 3 + Math.random() * 5; // 3–8s
+  const duration = 3 + Math.random() * 5;
   cube.style.animationDuration = duration + "s";
 
-  const size = 8 + Math.random() * 12; // 8–20px
+  const size = 8 + Math.random() * 12;
   cube.style.width = size + "px";
   cube.style.height = size + "px";
 
@@ -669,18 +656,16 @@ function createCube() {
   setTimeout(() => cube.remove(), duration * 1000 + 100);
 }
 
-const spawnIntervalMs = 300;
-setInterval(createCube, spawnIntervalMs);
+setInterval(createCube, 300);
 
 window.addEventListener("DOMContentLoaded", () => {
-  // Show Enter Player Name modal on first load
   modalChangeName.classList.remove("hidden");
   modalOverlay.classList.remove("hidden");
 });
 
 modalPlayerNameInput.addEventListener("keydown", (e) => {
   if (e.key === "Enter") {
-    e.preventDefault(); // prevent form submission or accidental reload
-    modalSaveNameBtn.click(); // trigger the same save logic
+    e.preventDefault();
+    modalSaveNameBtn.click();
   }
 });

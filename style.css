@@ -9,7 +9,6 @@
   padding: 0;
 }
 
-/* Do NOT set overflow hidden on body */
 body {
   min-height: 100vh;
   font-family: "Press Start 2P", system-ui, monospace;
@@ -17,44 +16,43 @@ body {
   color: #f4f4f4;
 }
 
-/* Background rain layer — fixed, behind UI */
 .background-layer {
   position: fixed;
-  inset: 0;               /* full viewport */
-  pointer-events: none;   /* don't block clicks */
-  z-index: 0;             /* behind UI, above body background */
-  overflow: hidden;       /* contain falling cubes */
-  contain: layout paint;  /* isolate layout/paint for performance */
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+  contain: layout paint;
 }
 
-/* Ensure your app UI sits above the background layer */
 .dashboard-container,
 .game-container {
   position: relative;
   z-index: 1;
 }
 
-/* Cubes: color set via JS, fully contained in the fixed layer */
 .cube {
   position: absolute;
-  top: -20px;                 /* start above viewport */
+  top: -20px;
   background: transparent;
-  border: 2px solid;          /* color set via JS */
+  border: 2px solid;
   opacity: 0.7;
-  color: inherit;             /* allow currentColor usage */
-  box-shadow: 0 0 8px currentColor;  /* glow tied to color */
+  color: inherit;
+  box-shadow: 0 0 8px currentColor;
   animation: fall linear forwards;
   will-change: transform, opacity;
 }
 
-/* Fall through viewport; doesn't affect page height */
 @keyframes fall {
-  from { transform: translateY(-20px) rotate(0deg); opacity: 0.9; }
-  to   { transform: translateY(calc(100vh + 40px)) rotate(180deg); opacity: 0; }
+  from {
+    transform: translateY(-20px) rotate(0deg);
+    opacity: 0.9;
+  }
+  to {
+    transform: translateY(calc(100vh + 40px)) rotate(180deg);
+    opacity: 0;
+  }
 }
-
-
-
 
 /* =========================
    UTILITIES
@@ -62,15 +60,14 @@ body {
 .hidden {
   display: none !important;
 }
-.dashboard-container.hidden {
-  display: none !important;
-}
+
+.dashboard-container.hidden,
 .game-container.hidden {
   display: none !important;
 }
 
 /* =========================
-   DASHBOARD (MOBILE FIRST)
+   DASHBOARD
    ========================= */
 .dashboard-container {
   padding: 2rem 1rem;
@@ -80,7 +77,6 @@ body {
   margin: auto;
 }
 
-/* HEADER */
 .dashboard-header {
   text-align: center;
 }
@@ -88,7 +84,7 @@ body {
 .dashboard-title {
   font-size: 1.5rem;
   color: #00ffd5;
-  text-shadow: 0 0 8px #00ffd5; /* add glow */
+  text-shadow: 0 0 8px #00ffd5;
 }
 
 .dashboard-greeting {
@@ -97,12 +93,12 @@ body {
   margin-top: 0.3rem;
 }
 
-/* STATS */
 .dashboard-stats-grid {
   display: grid;
   grid-template-columns: 1fr;
   gap: 1.5rem;
 }
+
 .stats-card {
   background: #1b1c3a;
   border-radius: 12px;
@@ -112,27 +108,30 @@ body {
     0 0 12px rgba(0, 255, 213, 0.25),
     inset 0 0 10px rgba(0, 0, 0, 0.5);
 }
+
 .stats-card h2 {
   font-size: 0.9rem;
   margin-bottom: 1rem;
   color: #ffe066;
 }
+
 .stat-row {
   display: flex;
   justify-content: space-between;
   font-size: 0.7rem;
   margin-bottom: 0.6rem;
 }
+
 .stat-row strong {
   color: #00ffd5;
 }
 
-/* DIFFICULTY */
 .difficulty-section h2 {
   font-size: 0.9rem;
   margin-bottom: 1rem;
   color: #ffe066;
 }
+
 .difficulty-options {
   display: grid;
   grid-template-columns: 1fr;
@@ -140,6 +139,7 @@ body {
   margin-bottom: 1rem;
   align-items: start;
 }
+
 .difficulty-btn {
   width: 100%;
   text-align: center;
@@ -152,35 +152,42 @@ body {
   transition: all 0.2s ease;
   user-select: none;
 }
+
 .difficulty-btn:hover {
   background: #ff4fd8;
   color: #0f1021;
   transform: translateY(-2px);
   box-shadow: 0 0 12px #ff4fd8;
 }
+
 .difficulty-btn.selected {
   background: #ff4f00;
   color: #fff;
   border-color: #ff4f00;
   box-shadow: 0 0 15px #ff4f00;
 }
+
 .difficulty-btn.selected:hover {
   box-shadow: 0 0 20px #ff6a00;
 }
+
 .difficulty-btn .emoji {
   font-size: 1.8rem;
   display: block;
 }
+
 .difficulty-btn .label {
   display: block;
   font-size: 0.75rem;
   font-weight: bold;
   margin-top: 0.5rem;
 }
+
 .difficulty-btn .sub {
   font-size: 0.6rem;
   opacity: 0.8;
 }
+
 .start-btn {
   grid-column: 1;
   text-align: center;
@@ -195,13 +202,13 @@ body {
   margin-top: 1rem;
   transition: all 0.2s ease;
 }
+
 .start-btn:hover {
   background: #00ffd5;
   color: #0f1021;
   box-shadow: 0 0 15px #00ffd5;
 }
 
-/* RECENT GAMES */
 .recent-games-section {
   display: grid;
   gap: 0.75rem;
@@ -209,8 +216,8 @@ body {
 
 .recent-game-row {
   display: flex;
-  justify-content: space-between;   /* spread left and right */
-  align-items: center;              /* vertical centering */
+  justify-content: space-between;
+  align-items: center;
   background: #0f1021;
   padding: 0.8rem 1rem;
   border-radius: 10px;
@@ -247,13 +254,13 @@ body {
   white-space: nowrap;
 }
 
-/* ACTION BUTTONS */
 .dashboard-actions {
   display: flex;
   flex-direction: column;
   justify-content: center;
   gap: 1rem;
 }
+
 .primary-btn,
 .secondary-btn {
   padding: 0.8rem 1.6rem;
@@ -262,24 +269,27 @@ body {
   font-size: 0.65rem;
   cursor: pointer;
 }
+
 .primary-btn {
   background: #00ffd5;
   color: #0f1021;
   border: 2px solid #00ffd5;
   box-shadow: 0 0 10px #00ffd5;
 }
+
 .secondary-btn {
   background: transparent;
   color: #ffe066;
   border: 2px solid #ffe066;
 }
+
 .secondary-btn:hover {
   background: #ffe066;
   color: #0f1021;
 }
 
 /* =========================
-   MODALS (MOBILE FIRST)
+   MODALS
    ========================= */
 .modal-overlay {
   position: fixed;
@@ -288,7 +298,6 @@ body {
   z-index: 10;
 }
 
-/* Base modal styling — visible by default */
 .modal {
   position: fixed;
   top: 50%;
@@ -304,10 +313,7 @@ body {
   box-shadow: 0 0 20px #ff4fd8;
 }
 
-/* Control visibility only via .hidden */
-.modal.hidden {
-  display: none !important;
-}
+.modal.hidden,
 .modal-overlay.hidden {
   display: none !important;
 }
@@ -316,6 +322,7 @@ body {
   font-size: 0.8rem;
   color: #ff4fd8;
 }
+
 .modal input {
   background: #0f1021;
   border: 2px solid #3affff;
@@ -325,6 +332,7 @@ body {
   border-radius: 6px;
   outline: none;
 }
+
 .modal .primary-btn {
   padding: 0.5rem;
   border-radius: 8px;
@@ -337,21 +345,19 @@ body {
   box-shadow: 0 0 10px #00ffd5;
   transition: all 0.2s ease;
 }
+
 .modal .primary-btn:hover {
   background: #0f1021;
   color: #00ffd5;
   box-shadow: 0 0 15px #00ffd5;
 }
 
-/* Change Name modal */
-/* Change Name modal layout */
 #modalChangeName {
   display: flex;
   flex-direction: column;
   gap: 1rem;
 }
 
-/* Wrap input + button side by side */
 #modalChangeName .form-row {
   display: flex;
   gap: 0.5rem;
@@ -359,24 +365,22 @@ body {
 }
 
 #modalChangeName input {
-  flex: 1;                /* input takes available space */
+  flex: 1;
   font-size: 0.8rem;
 }
 
 #modalChangeName .primary-btn {
-  flex-shrink: 0;          /* button keeps natural size */
+  flex-shrink: 0;
   padding: 0.6rem 1rem;
   font-size: 0.75rem;
 }
 
-
-/* Guide modal */
 #modalGuide {
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  max-height: 80vh;       /* prevent overflow */
-  overflow-y: auto;       /* scroll if content is long */
+  max-height: 80vh;
+  overflow-y: auto;
 }
 
 #modalGuide h3 {
@@ -397,8 +401,6 @@ body {
   align-self: center;
 }
 
-
-/* Win Modal layout */
 .win-stats {
   display: flex;
   justify-content: space-around;
@@ -420,11 +422,10 @@ body {
 
 #modalWin .primary-btn {
   display: block;
-  margin: 1.2rem auto 0; /* centers horizontally */
-  width: auto;           /* keep natural width */
+  margin: 1.2rem auto 0;
+  width: auto;
 }
 
-/* Win Modal header */
 .win-header {
   margin-bottom: 1rem;
   text-align: center;
@@ -437,26 +438,6 @@ body {
   margin: 0;
 }
 
-/* Stats row */
-.win-stats {
-  display: flex;
-  justify-content: space-around;
-  gap: 1.5rem;
-  margin: 1rem 0;
-}
-
-.win-stat {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.win-stat .label {
-  font-size: 0.75rem;
-  color: #ffe066;
-  margin-bottom: 0.3rem;
-}
-
 .loading {
   display: flex;
   flex-direction: column;
@@ -467,229 +448,6 @@ body {
   font-size: 0.9rem;
 }
 
-.spinner {
-  width: 40px;
-  height: 40px;
-  border: 4px solid rgba(0,255,213,0.3);
-  border-top: 4px solid #00ffd5;
-  border-radius: 50%;
-  animation: spin 1s linear infinite;
-  margin-bottom: 1rem;
-}
-
-.loading {
-  display: flex;
-  flex-direction: column;
-  align-items: center;   /* center horizontally */
-  justify-content: center; /* center vertically */
-  height: 100%;          /* take full grid height */
-  width: 100%;           /* take full grid width */
-  color: #00ffd5;
-  font-size: 0.9rem;
-}
-
-.spinner {
-  width: 40px;
-  height: 40px;
-  border: 4px solid rgba(0,255,213,0.3);
-  border-top: 4px solid #00ffd5;
-  border-radius: 50%;
-  animation: spin 1s linear infinite;
-  margin-bottom: 1rem;
-}
-
-@keyframes spin {
-  to { transform: rotate(360deg); }
-}
-
-
-@keyframes spin {
-  to { transform: rotate(360deg); }
-}
-
-
-/* =========================
-   DESKTOP / LARGER SCREENS
-   ========================= */
-@media (min-width: 701px) {
-  .dashboard-container {
-    max-width: 900px;
-  }
-  .dashboard-stats-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .recent-game-row {
-    flex-direction: row;
-    align-items: center;
-    gap: 0;
-  }
-  .recent-right {
-    justify-content: flex-start;
-    width: auto;
-  }
-  .difficulty-options {
-    grid-template-columns: repeat(3, 1fr);
-  }
-  .start-btn {
-    grid-column: 1 / 4;
-  }
-  .dashboard-actions {
-    flex-direction: row;
-  }
-    .modal {
-    width: min(90%, 420px);
-    padding: 2rem;
-  }
-  .modal h2 {
-    font-size: 0.85rem;
-  }
-  .modal input {
-    font-size: initial;
-    padding: 0.6rem;
-  }
-  .modal .primary-btn {
-    font-size: 0.75rem;
-    padding: 0.6rem 1rem;
-  }
-}
-
-/* =========================
-   GAME INTERFACE (MOBILE FIRST)
-   ========================= */
-/* GAME INTERFACE */
-.game-container {
-  display: grid;
-  gap: 0.5rem;
-  padding: 1rem;
-  max-width: 500px;   /* 👈 constrain width */
-  margin: 0 auto;     /* 👈 center horizontally */
-  color: #f4f4f4;
-}
-
-
-/* BACK BUTTON */
-.game-container {
-  position: relative; /* anchor for absolute children */
-}
-
-.back-btn {
-  position: fixed;              /* fixed to viewport */
-  top: 1rem;
-  right: 1rem;
-  cursor: pointer;
-  background: transparent;
-  border: 2px solid #ff4fd8;    /* circular border */
-  border-radius: 50%;
-  padding: 0.6rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 0 10px #ff4fd8; /* glowing border */
-  transition: box-shadow 0.3s ease, transform 0.2s ease;
-}
-
-.back-btn:hover {
-  box-shadow: 0 0 20px #ff6af0;
-  transform: scale(1.1);
-}
-
-.back-btn svg path {
-  filter: drop-shadow(0 0 6px #ff4fd8);
-  transition: filter 0.2s ease;
-}
-
-.back-btn:hover svg path {
-  filter: drop-shadow(0 0 12px #ff6af0);
-}
-
-
-
-/* GAME TITLE */
-.game-title {
-  text-align: center;
-  font-size: 1.5rem;
-  color: #00ffd5;
-  text-shadow: 0 0 8px #00ffd5;
-  margin-bottom: 0.5rem;
-}
-
-/* GAME STATS ROW */
-.game-stats-row {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.65rem;
-  padding: 0.5rem;
-  background: #1b1c3a;
-  border: 2px solid #3affff;
-  border-radius: 10px;
-  box-shadow:
-    0 0 6px rgba(0, 255, 213, 0.2),
-    inset 0 0 3px rgba(0, 0, 0, 0.4);
-}
-
-/* HINT BUTTONS */
-.hints {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 0.3rem;
-  margin: 0.5rem 0;
-}
-.hint-btn {
-  background: #0f1021;
-  border: 2px solid #ff4fd8;
-  border-radius: 6px;
-  padding: 0.3rem 0.6rem;
-  font-size: 0.55rem;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  user-select: none;
-}
-.hint-btn:hover {
-  background: #ff4fd8;
-  color: #0f1021;
-  box-shadow: 0 0 6px #ff4fd8;
-  transform: translateY(-1px);
-}
-
-.card-inner.hint .card-front,
-.card-inner.hint .card-back {
-  box-shadow: 0 0 10px #00ffd5, inset 0 0 6px rgba(0,0,0,0.4);
-  border: 2px solid #00ffd5;
-}
-
-
-/* GAME GRID */
-/* Make the game grid fill the container */
-/* Game grid keeps grid by default */
-.game-grid {
-  display: grid;
-  gap: 0.3rem;
-  margin-top: 0.5rem;
-  justify-content: center;
-}
-
-/* Center content while loading, then revert to grid automatically */
-.game-grid.loading-state {
-  display: flex;               /* override grid temporarily */
-  align-items: center;
-  justify-content: center;
-  min-height: 280px;           /* gives vertical space to center */
-}
-
-/* Loading block */
-.loading {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  color: #00ffd5;
-  font-size: 0.9rem;
-}
-
-/* Spinner */
 .spinner {
   width: 40px;
   height: 40px;
@@ -714,20 +472,195 @@ body {
   opacity: 1;
   transition: opacity 1s ease-out;
 }
+
 .fade-out.hidden {
   opacity: 0;
 }
 
+/* =========================
+   DESKTOP / LARGER SCREENS
+   ========================= */
+@media (min-width: 701px) {
+  .dashboard-container {
+    max-width: 900px;
+  }
 
+  .dashboard-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 
-/* CARD DESIGN */
+  .recent-game-row {
+    flex-direction: row;
+    align-items: center;
+    gap: 0;
+  }
+
+  .recent-right {
+    justify-content: flex-start;
+    width: auto;
+  }
+
+  .difficulty-options {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .start-btn {
+    grid-column: 1 / 4;
+  }
+
+  .dashboard-actions {
+    flex-direction: row;
+  }
+
+  .modal {
+    width: min(90%, 420px);
+    padding: 2rem;
+  }
+
+  .modal h2 {
+    font-size: 0.85rem;
+  }
+
+  .modal input {
+    font-size: initial;
+    padding: 0.6rem;
+  }
+
+  .modal .primary-btn {
+    font-size: 0.75rem;
+    padding: 0.6rem 1rem;
+  }
+}
+
+/* =========================
+   GAME INTERFACE
+   ========================= */
+.game-container {
+  display: grid;
+  gap: 0.5rem;
+  padding: 1rem;
+  max-width: 500px;
+  margin: 0 auto;
+  color: #f4f4f4;
+}
+
+.back-btn {
+  margin-top: 1rem;
+  display: block;
+  width: 100%;
+  cursor: pointer;
+  background: transparent;
+  border: 2px solid #ffe066;
+  border-radius: 10px;
+  padding: 0.6rem;
+  font-size: 0.9rem;
+  color: #ffe066;
+  text-align: center;
+  box-shadow: 0 0 10px #ffe066;
+  transition: box-shadow 0.3s ease, transform 0.2s ease, background 0.2s ease;
+}
+
+.back-btn:hover {
+  background: #ffe066;
+  color: #0f1021;
+  box-shadow: 0 0 20px #fff27a;
+  transform: scale(1.02);
+}
+
+.back-btn svg {
+  vertical-align: middle;
+  width: 24px;
+  height: 24px;
+}
+
+.back-btn svg path {
+  stroke: #ffe066;
+  filter: drop-shadow(0 0 6px #ffe066);
+  transition: filter 0.2s ease;
+}
+
+.back-btn:hover svg path {
+  filter: drop-shadow(0 0 12px #fff27a);
+}
+
+.game-title {
+  text-align: center;
+  font-size: 1.5rem;
+  color: #00ffd5;
+  text-shadow: 0 0 8px #00ffd5;
+  margin-bottom: 0.5rem;
+}
+
+.game-stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.65rem;
+  padding: 0.5rem;
+  background: #1b1c3a;
+  border: 2px solid #3affff;
+  border-radius: 10px;
+  box-shadow:
+    0 0 6px rgba(0, 255, 213, 0.2),
+    inset 0 0 3px rgba(0, 0, 0, 0.4);
+}
+
+.hints {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin: 0.5rem 0;
+}
+
+.hint-btn {
+  background: #0f1021;
+  border: 2px solid #ff4fd8;
+  border-radius: 6px;
+  padding: 0.3rem 0.6rem;
+  font-size: 0.55rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+.hint-btn:hover {
+  background: #ff4fd8;
+  color: #0f1021;
+  box-shadow: 0 0 6px #ff4fd8;
+  transform: translateY(-1px);
+}
+
+.card-inner.hint .card-front,
+.card-inner.hint .card-back {
+  box-shadow: 0 0 10px #00ffd5, inset 0 0 6px rgba(0,0,0,0.4);
+  border: 2px solid #00ffd5;
+}
+
+.game-grid {
+  display: grid;
+  gap: 0.3rem;
+  margin-top: 0.5rem;
+  justify-content: center;
+}
+
+.game-grid.loading-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 280px;
+}
+
 .card-item {
   perspective: 1200px;
   width: 100%;
   aspect-ratio: 1 / 1;
-  max-width: 80px;   /* smaller cards on mobile */
+  max-width: 80px;
   margin: auto;
 }
+
 .card-inner {
   position: relative;
   width: 100%;
@@ -738,9 +671,11 @@ body {
     box-shadow 0.15s ease;
   cursor: pointer;
 }
+
 .card-inner.flipped {
   transform: rotateY(180deg);
 }
+
 .card-front,
 .card-back {
   position: absolute;
@@ -750,19 +685,22 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1rem;   /* smaller text/icons */
+  font-size: 1rem;
   box-shadow: inset 0 0 2px rgba(0,0,0,0.4);
 }
+
 .card-front {
   background: linear-gradient(145deg, #0f1021, #15163a);
   border: 2px solid #ff4fd8;
 }
+
 .card-back {
   background: linear-gradient(145deg, #ff4fd8, #ff7adf);
   color: #0f1021;
   transform: rotateY(180deg);
   box-shadow: 0 0 4px rgba(255, 79, 216, 0.6);
 }
+
 .card-item:hover .card-inner:not(.flipped) {
   transform: translateY(-1px);
 }
