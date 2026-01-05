@@ -677,3 +677,10 @@ window.addEventListener("DOMContentLoaded", () => {
   modalChangeName.classList.remove("hidden");
   modalOverlay.classList.remove("hidden");
 });
+
+modalPlayerNameInput.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") {
+    e.preventDefault(); // prevent form submission or accidental reload
+    modalSaveNameBtn.click(); // trigger the same save logic
+  }
+});
